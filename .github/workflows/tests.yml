@@ -1,0 +1,36 @@
+name: Tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.9', '3.12', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python tests/sdk_python_unit.py
+      - name: Installs as a package
+        run: |
+          python -m pip install -q ./python
+          cd /tmp && python -c "import hushavia; from hushavia import Bot, Router, F, State, States, TestBot; print('installed', hushavia.__version__)"
+  node:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: ['18', '20', '22']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: node tests/sdk_js_unit.cjs
+      - name: Packs
+        run: cd js && npm pack --dry-run

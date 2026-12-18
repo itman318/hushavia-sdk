@@ -1,0 +1,59 @@
+# Publishes a release: Python to PyPI, Node.js to npm. Both use trusted publishing (no tokens):
+#   PyPI → hushavia → Publishing: GitHub, owner itman318, repo hushavia-sdk, workflow publish.yml, environment pypi
+#   npm  → hushavia → Settings → Trusted publisher: GitHub, itman318/hushavia-sdk, publish.yml, environment npm
+name: Publish
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: check, pypi, npm or both
+        default: check
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Versions
+        run: |
+          py=$(grep -m1 '^version' python/pyproject.toml | cut -d'"' -f2)
+          js=$(node -p "require('./js/package.json').version")
+          echo "python $py · node $js"
+          [ "$py" = "$js" ] || { echo "Python and Node.js versions differ"; exit 1; }
+          grep -q "^## $py" CHANGELOG.md || { echo "CHANGELOG.md has no $py section"; exit 1; }
+          for v in $(curl -s https://pypi.org/pypi/hushavia/json | python3 -c "import json,sys;print(' '.join(json.load(sys.stdin)['releases']))"); do
+            [ "$v" = "$py" ] && echo "PyPI already has $py"; done || true
+      - run: python3 tests/sdk_python_unit.py
+      - run: node tests/sdk_js_unit.cjs
+
+  pypi:
+    needs: check
+    if: inputs.target == 'pypi' || inputs.target == 'both'
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: |
+          python3 -m pip install -q build
+          python3 -m build --outdir "$GITHUB_WORKSPACE/dist" python
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: dist/
+
+  npm:
+    needs: check
+    if: inputs.target == 'npm' || inputs.target == 'both'
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: cd js && npm publish --access public --provenance
