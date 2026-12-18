@@ -40,8 +40,8 @@ bot.run();
 - Filters (`F.text.startswith("buy")`), routers, middleware and plugins
 - Conversations in steps, kept in memory, a file or Redis
 - Scheduled jobs: every few minutes, daily at a time in any time zone, once later, named timers
-- Text, buttons, keyboards, photos, files, video, audio, voice, albums, polls, places, contacts
-- Groups and channels: admins, mute, remove, promote, join requests
+- Text, buttons, keyboards, photos, files, video, audio, voice, round videos, albums, polls, live locations, dice, contacts
+- Groups and channels: admins, mute, remove, promote, join requests, invite links, photo, title, what members may send
 - Coin invoices and refunds, Login with Hushavia, mini app launch checks
 - Long polling or signed webhooks, ordered per chat, retries, clean shutdown
 - Menus with pages, translations, a test bot that needs no server, `init` to start a project

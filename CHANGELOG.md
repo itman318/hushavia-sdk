@@ -2,6 +2,13 @@
 
 Python and Node.js are released together with the same version number.
 
+## 0.5.0
+- Invite links: `create_invite` (name, end time, number of people), `invites`, `revoke_invite`, `new_primary_invite`
+- Group settings: `set_title`, `set_description`, `set_photo`, `remove_photo`, `set_permissions`
+  (media, voice, polls, stickers, links)
+- Live location: `send_place(..., live_minutes=15|60|480)`, `update_place`, `stop_place`
+- `send_dice` (🎲 🎯 🎳 🏀 ⚽ 🎰, the value is picked by Hushavia) and `send_round_video`
+
 ## 0.4.0
 - A function for every Bot API method (`get_commands`, `admins`, `promote`, `answer_join` …)
 - Groups: promote and demote with chosen rights, mute (0 lifts it), remove, let back in, leave
