@@ -2,6 +2,12 @@
 
 Python and Node.js are released together with the same version number.
 
+## 0.6.0
+- `limit`: what one member may send (media, voice, polls, stickers, links), for a while or until lifted
+- Sticker packs: `create_sticker_pack`, `add_sticker`, `remove_sticker`, `sticker_pack`, `delete_sticker_pack`, `send_sticker`
+- `profile_photos`: a person's profile photo, as their privacy allows
+- `msg.dice` and `msg.sticker` on messages
+
 ## 0.5.0
 - Invite links: `create_invite` (name, end time, number of people), `invites`, `revoke_invite`, `new_primary_invite`
 - Group settings: `set_title`, `set_description`, `set_photo`, `remove_photo`, `set_permissions`
