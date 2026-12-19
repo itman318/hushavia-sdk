@@ -2,6 +2,14 @@
 
 Python and Node.js are released together with the same version number.
 
+## 0.7.0
+- Business accounts: `@bot.business_message` (`bot.businessMessage`), `msg.reply()` answers as the person;
+  `business_connection`, `post_story`, and `business=` on `send` and `typing`
+- Message effects: `send(..., effect="confetti" | "hearts" | "balloons" | "fireworks")`, `msg.effect`
+- Coin gifts from the owner's monthly budget: `send_gift`, `gift_budget`
+- Paid photos and videos: `send_paid`, `paid_buyers`, `msg.paid`, and the `paid_purchase` event
+- Channel promotions: `boosts` and the `boost` event
+
 ## 0.6.0
 - `limit`: what one member may send (media, voice, polls, stickers, links), for a while or until lifted
 - Sticker packs: `create_sticker_pack`, `add_sticker`, `remove_sticker`, `sticker_pack`, `delete_sticker_pack`, `send_sticker`
